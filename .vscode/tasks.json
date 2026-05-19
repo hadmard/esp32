@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ESP-IDF: Set target esp32s3",
+      "type": "shell",
+      "command": "idf.py set-target esp32s3",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP-IDF: Build",
+      "type": "shell",
+      "command": "idf.py build",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP-IDF: Flash",
+      "type": "shell",
+      "command": "idf.py flash",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP-IDF: Monitor",
+      "type": "shell",
+      "command": "idf.py monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP-IDF: Flash and monitor",
+      "type": "shell",
+      "command": "idf.py flash monitor",
+      "problemMatcher": []
+    }
+  ]
+}
