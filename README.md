@@ -72,7 +72,7 @@ Exit the ESP-IDF monitor with `Ctrl+]`.
 
 Start in `main/app_main.c`.
 
-The current firmware logs startup information and prints a heartbeat once per second. Replace the heartbeat loop with your board control logic, or split logic into additional files/components as the program grows.
+The current firmware logs startup information and blinks an LED on `GPIO48` every 2 seconds. If your ESP32-S3 board uses a different LED pin, change `BLINK_GPIO` in `main/app_main.c`.
 
 ## Useful ESP-IDF Commands
 

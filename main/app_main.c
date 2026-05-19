@@ -1,12 +1,16 @@
 #include <inttypes.h>
+#include <stdbool.h>
 
 #include "esp_chip_info.h"
 #include "esp_flash.h"
+#include "driver/gpio.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 static const char *TAG = "control";
+static const gpio_num_t BLINK_GPIO = GPIO_NUM_48;
+static const TickType_t BLINK_INTERVAL = pdMS_TO_TICKS(2000);
 
 static void log_startup_info(void)
 {
@@ -24,10 +28,19 @@ static void log_startup_info(void)
 
 void app_main(void)
 {
+    bool led_on = false;
+
     log_startup_info();
 
+    gpio_reset_pin(BLINK_GPIO);
+    gpio_set_direction(BLINK_GPIO, GPIO_MODE_OUTPUT);
+    gpio_set_level(BLINK_GPIO, led_on);
+    ESP_LOGI(TAG, "Blinking LED on GPIO%d every 2 seconds", BLINK_GPIO);
+
     while (true) {
-        ESP_LOGI(TAG, "Control loop heartbeat");
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        led_on = !led_on;
+        gpio_set_level(BLINK_GPIO, led_on);
+        ESP_LOGI(TAG, "LED %s", led_on ? "on" : "off");
+        vTaskDelay(BLINK_INTERVAL);
     }
 }
