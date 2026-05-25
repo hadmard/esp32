@@ -68,11 +68,26 @@ Monitor logs:
 
 Exit the ESP-IDF monitor with `Ctrl+]`.
 
+## BLE LED Protocol
+
+The firmware advertises as `ESP32S3-Ctrl` and exposes one writable BLE characteristic:
+
+- Service: `12345678-1234-5678-1234-56789abcdef0`
+- Write characteristic: `12345678-1234-5678-1234-56789abcdef1`
+
+The mobile app writes UTF-8 commands:
+
+| Command | Behavior |
+| ------- | -------- |
+| `UV:ON` / `UV:OFF` | Set the UV light GPIO output |
+| `WHITE:ON` / `WHITE:OFF` | Set the white light GPIO output |
+| `BOARD:ON` / `BOARD:OFF` | Show/clear a blue board LED state |
+
+Set the UV and white light GPIO numbers in `main/output_control.c` once the hardware pins are confirmed. The YD-ESP32-S3 onboard WS2812 LED is driven through the ESP-IDF `led_strip` RMT driver on GPIO48. It is not controlled by directly setting a GPIO level. The BLE characteristic also accepts the earlier debug payloads: one byte for off/on, or three bytes for raw RGB on the onboard WS2812.
+
 ## Editing The Control Program
 
-Start in `main/app_main.c`.
-
-The current firmware logs startup information and blinks an LED on `GPIO48` every 2 seconds. If your ESP32-S3 board uses a different LED pin, change `BLINK_GPIO` in `main/app_main.c`.
+Start in `main/app_main.c` for startup behavior, `main/ble_server.c` for Bluetooth commands, and `main/led_control.c` for WS2812 output.
 
 ## Useful ESP-IDF Commands
 
